@@ -1,62 +1,298 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #0d1117;
-    padding: 20px;
+@import url('https://unpkg.com/@exis9/jdecked-twemoji@17.0.3/twemoji.min.css');
+
+:root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-elev-2: #1c2230;
+    --bg-input: #010409;
+    --border: #30363d;
+    --border-strong: #3d444d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --text-soft: #c9d1d9;
+    --accent: #238636;
+    --accent-hover: #2ea043;
+    --accent-glow: rgba(46, 160, 67, 0.35);
+    --link: #58a6ff;
+    --link-glow: rgba(88, 166, 255, 0.25);
+    --danger: #f85149;
+    --radius: 8px;
+    --radius-lg: 14px;
 }
 
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, "Jdecked Twemoji", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(46, 160, 67, 0.10), transparent 60%),
+        radial-gradient(900px 500px at 100% 100%, rgba(88, 166, 255, 0.08), transparent 60%),
+        var(--bg);
+    display: grid;
+    place-items: center;
+    padding: 64px 20px 24px;
+}
+
+/* ---------- CARD ---------- */
 .container {
-    max-width: 600px;
-    margin: auto;
-    background: #161b22;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    width: min(560px, 100%);
+    padding: 28px 24px 24px;
+    background: linear-gradient(180deg, var(--bg-elev) 0%, #12171e 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.03) inset,
+        0 20px 50px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .3px;
     text-align: center;
     color: #f0f6fc;
+    position: relative;
+    padding-bottom: 14px;
+    line-height: 1.35;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+/* ---------- FORM ---------- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ---------- SEARCH ROW ---------- */
+.search-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: stretch;
 }
 
 input[type="text"] {
-    width: calc(100% - 20px);
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #30363d;
-    border-radius: 4px;
-    background-color: #0d1117;
-    color: #c9d1d9;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 14px;
+    color-scheme: dark;
+    transition: border-color .15s, box-shadow .15s, background .15s;
 }
+
+input[type="text"]:hover { border-color: var(--border-strong); }
 
 input[type="text"]:focus {
     outline: none;
-    border-color: #58a6ff;
-    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+    border-color: var(--accent-hover);
+    background: #000;
+    box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
-button {
-    width: 100%;
-    padding: 10px;
-    background-color: #238636;
-    color: white;
-    border: none;
-    border-radius: 4px;
+input[type="text"]::placeholder { color: var(--text-dim); }
+
+/* URL input: monospace cho tên miền dễ đọc */
+#url-input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    letter-spacing: .2px;
+}
+
+/* ---------- BUTTON ---------- */
+.btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 20px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
     cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
+    transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+    white-space: nowrap;
 }
 
-button:hover {
-    background-color: #2ea043;
-    box-shadow: 0 0 20px rgba(35, 134, 54, 0.3);
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    letter-spacing: .2px;
 }
 
-.results {
-    margin-top: 20px;
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
-/* Style cho ô kết quả (readonly) */
-input[readonly] {
-    background-color: #0d1117;
-    color: #c9d1d9;
+/* ---------- RESULT PANEL ---------- */
+.result-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(1, 4, 9, 0.4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    position: relative;
+}
+
+.result-panel::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+    border-radius: 3px;
+}
+
+/* Base style cho 2 ô readonly */
+.result-input {
+    background: var(--bg-elev) !important;
+    color: var(--text-dim) !important;
+    cursor: default;
+    border-style: dashed !important;
+    font-weight: 500;
+    transition: border-color .15s, background .15s, color .15s;
+}
+
+.result-input:focus {
+    box-shadow: none !important;
+    border-color: var(--border) !important;
+    background: var(--bg-elev) !important;
+}
+
+/* Khi có giá trị (không còn placeholder) → đổi sang trạng thái "active" */
+.result-input:not(:placeholder-shown) {
+    color: #a5d6ff !important;
+    border-color: rgba(88, 166, 255, 0.35) !important;
+    border-style: solid !important;
+    background: rgba(88, 166, 255, 0.06) !important;
+}
+
+/* Ô domain: monospace, chữ hoa nhẹ cho TLD dễ nhận diện */
+.result-domain {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    letter-spacing: .8px;
+}
+
+.result-domain:not(:placeholder-shown) {
+    font-weight: 600;
+}
+
+/* Ô location: font thường, size lớn hơn để nhấn mạnh kết quả */
+.result-location {
+    font-size: 15px;
+}
+
+.result-location:not(:placeholder-shown) {
+    font-weight: 600;
+}
+
+/* ---------- TOP BAR (fixed) ---------- */
+.lang-selector {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(22, 27, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.lang-selector label {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+    font-weight: 400;
+}
+
+.lang-selector select {
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    color-scheme: dark;
+    transition: border-color .15s;
+}
+
+.lang-selector select:focus {
+    outline: none;
+    border-color: var(--accent-hover);
+}
+
+.home-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(22, 27, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.home-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent-hover);
+    color: #fff;
+}
+
+.home-btn span[aria-hidden] { font-size: 15px; line-height: 1; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 520px) {
+    body { padding: 56px 14px 18px; }
+    .container { padding: 22px 18px 18px; border-radius: 12px; }
+    h1 { font-size: 17px; }
+    .search-row { grid-template-columns: 1fr; }
+    .btn-primary { width: 100%; }
+    .lang-selector label { display: none; }
+    .result-panel { padding: 12px; gap: 10px; }
 }
